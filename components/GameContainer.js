@@ -17,11 +17,7 @@ import {
    } from "expo-ads-admob"
 import Floor from './Floor';
    const { width, height } = Dimensions.get("screen")
-   const TouchableWrapper = Platform.select({
-       "android": TouchableWithoutFeedback,
-       "ios": TouchableOpacity
-   })
- class GameContainer extends Component {
+class GameContainer extends Component {
     constructor(props){
         super(props);
 
@@ -76,7 +72,19 @@ componentDidUpdate() {
       }
 
     setupWorld = () => {
-        let engine = Matter.Engine.create({ enableSleeping: false });
+        // Use platform-specific physics settings
+        const physicsSettings = Platform.select({
+            android: {
+                enableSleeping: false,
+                positionIterations: 6,
+                velocityIterations: 4
+            },
+            ios: {
+                enableSleeping: false
+            }
+        });
+        
+        let engine = Matter.Engine.create(physicsSettings);
         let world = engine.world;
         world.gravity.y = 0.0;
 
@@ -112,7 +120,7 @@ componentDidUpdate() {
             floor1: { body: floor1, renderer: Floor },
             floor2: { body: floor2, renderer: Floor },
             bird: { body: bird, pose: 1, renderer: Bird},
-        }
+        };
     }
 
     onEvent = (e) => {
@@ -183,52 +191,52 @@ componentDidUpdate() {
                 </GameEngine>
                 {
                     !this.state.paused &&
-                    <TouchableWrapper style={styles.pauseBtn} onPress={() => this.setState({ running: false, paused: true })} >
+                    <TouchableOpacity style={styles.pauseBtn} onPress={() => this.setState({ running: false, paused: true })} >
                     <Text style={styles.pauseBtnText} >&#10074; &#10074;</Text>
-                </TouchableWrapper>
+                </TouchableOpacity>
                 }
                 <Text style={styles.score}>{this.state.score}</Text>
                 {
                 !this.state.running && !this.state.paused &&
-                 <TouchableWrapper style={styles.fullScreenButton} onPress={this.reset}>
+                 <TouchableOpacity style={styles.fullScreenButton} onPress={this.reset}>
                     <View style={styles.fullScreen}>
                     <Text style={{...styles.gameOverText, marginBottom: 300,}}>Highscore: {this.props.highScore}</Text>
                         <Text style={styles.gameOverText}>Game Over</Text>
-                        <TouchableWrapper
+                        <TouchableOpacity
                          style={styles.subTextContainer}
                           onPress={() => this.props.navigation.navigate("StartScreen")} >
                             <Image source={require("../assets/img/back.png")} style={styles.icon} />
                             <Text style={styles.gameOverSubText}>Go home </Text>
-                             </TouchableWrapper>
-                             <TouchableWrapper
+                             </TouchableOpacity>
+                             <TouchableOpacity
                              onPress={this.reset}
                          style={styles.subTextContainer} >
                             <Image source={require("../assets/img/refresh.png")} style={styles.icon} />
                             <Text style={styles.gameOverSubText} >Try Again</Text>
-                             </TouchableWrapper>
+                             </TouchableOpacity>
                     </View>
-                </TouchableWrapper>
+                </TouchableOpacity>
                 }
                 {
                 !this.state.running && this.state.paused && 
-                <TouchableWrapper style={styles.fullScreenButton} onPress={this.reset}>
+                <TouchableOpacity style={styles.fullScreenButton} onPress={this.reset}>
                     <View style={styles.fullScreen}>
                     <Text style={{...styles.gameOverText, marginBottom: 300,}}>Highscore: {this.props.highScore}</Text>
                         <Text style={styles.gameOverText}>Game paused</Text>
-                        <TouchableWrapper
+                        <TouchableOpacity
                          style={styles.subTextContainer}
                           onPress={() => this.props.navigation.navigate("StartScreen")} >
                             <Image source={require("../assets/img/back.png")} style={styles.icon} />
                             <Text style={styles.gameOverSubText}>Go home </Text>
-                             </TouchableWrapper>
-                             <TouchableWrapper
+                             </TouchableOpacity>
+                             <TouchableOpacity
                              onPress={this.reset}
                          style={styles.subTextContainer} >
                             <Image source={require("../assets/img/refresh.png")} style={styles.icon} />
                             <Text style={styles.gameOverSubText} >Try Again</Text>
-                             </TouchableWrapper>
+                             </TouchableOpacity>
                     </View>
-                </TouchableWrapper>
+                </TouchableOpacity>
                 }
                 
                 

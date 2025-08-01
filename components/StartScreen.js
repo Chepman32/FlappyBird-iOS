@@ -1,21 +1,17 @@
 import React from "react"
-import { Button, Dimensions, Platform, StatusBar, StyleSheet, Text, View } from "react-native"
-import { TouchableOpacity, TouchableWithoutFeedback } from "react-native-gesture-handler"
+import { Button, Dimensions, Platform, StatusBar, StyleSheet, Text, View, TouchableOpacity } from "react-native"
 export const { width, height } = Dimensions.get("screen")
-const TouchableWrapper = Platform.select({
-  "android": TouchableWithoutFeedback,
-  "ios": TouchableOpacity
-})
+
 export const StartScreen = (props) => {
   return (
     <View style={styles.container}>
       <StatusBar hidden={true}/>
-      <TouchableWrapper onPress={() => props.navigation.navigate("GameContainer")} style={styles.menuButton} >
+      <TouchableOpacity onPress={() => props.navigation.navigate("GameContainer")} style={styles.menuButton} >
       <Text>New game</Text>
-      </TouchableWrapper>
-      <TouchableWrapper onPress={() => props.navigation.navigate("Store")} style={styles.menuButton} >
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => props.navigation.navigate("Store")} style={styles.menuButton} >
       <Text>Store</Text>
-      </TouchableWrapper>
+      </TouchableOpacity>
     </View>
   )
 }

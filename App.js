@@ -4,7 +4,9 @@ import GameContainer from './components/GameContainer';
 import { NavigationContainer } from '@react-navigation/native';
 import { StartScreen } from './components/StartScreen';
 import { Store } from './components/Store';
-   const Stack = createStackNavigator();
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+const Stack = createStackNavigator();
 export default class App extends Component {
     constructor(props){
         super(props);
@@ -19,19 +21,21 @@ export default class App extends Component {
     
     render() {
         return (
-            <NavigationContainer>
-                <Stack.Navigator>
-      <Stack.Screen name="StartScreen" component={StartScreen} options={{
-          headerShown: false
+            <GestureHandlerRootView style={{ flex: 1 }}>
+                <NavigationContainer>
+                    <Stack.Navigator>
+          <Stack.Screen name="StartScreen" component={StartScreen} options={{
+              headerShown: false
+              }} />
+          <Stack.Screen name="GameContainer" component={GameContainer} options={{
+              headerShown: false
           }} />
-      <Stack.Screen name="GameContainer" component={GameContainer} options={{
-          headerShown: false
-      }} />
-      <Stack.Screen name="Store" component={Store} options={{
-          title: "Store",
-          }} />
-    </Stack.Navigator>
-            </NavigationContainer>
+          <Stack.Screen name="Store" component={Store} options={{
+              title: "Store",
+              }} />
+        </Stack.Navigator>
+                </NavigationContainer>
+            </GestureHandlerRootView>
         );
     }
 }

@@ -1,10 +1,29 @@
 import Matter from "matter-js";
 import Pipe from './components/Pipe';
 import PipeTop from './components/PipeTop';
+import { Platform } from 'react-native';
 
 let tick = 0;
 let pose = 1;
 let pipes = 0;
+
+// Platform-specific physics settings
+const PHYSICS_SETTINGS = Platform.select({
+  android: {
+    engineOptions: { 
+      enableSleeping: false,
+      positionIterations: 6,
+      velocityIterations: 4
+    },
+    updateDelta: 16 // 60 FPS
+  },
+  ios: {
+    engineOptions: { 
+      enableSleeping: false 
+    },
+    updateDelta: 16
+  }
+});
 
 export const randomBetween = (min, max) => {
     return Math.floor(Math.random() * (max - min + 1) + min);
@@ -115,7 +134,8 @@ const Physics = (entities, { touches, time, dispatch }) => {
 
     });
 
-    Matter.Engine.update(engine, time.delta);
+    // Use platform-specific update settings
+    Matter.Engine.update(engine, Math.min(time.delta, PHYSICS_SETTINGS.updateDelta));
 
     Object.keys(entities).forEach(key => {
         if (key.indexOf("pipe") === 0 && entities.hasOwnProperty(key)){
